@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🇵🇹 Portugal Golf Trip 2026</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', system-ui, sans-serif; background: #1a1a2e; color: #eee; }
+        
+        .hero {
+            background: linear-gradient(135deg, #16213e 0%, #0f3460 50%, #533483 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+        
+        .hero h1 { font-size: 3.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); }
+        .hero .dates { font-size: 1.5rem; color: #ffd700; margin-bottom: 20px; }
+        .hero .crew { font-size: 1.1rem; opacity: 0.9; }
+        
+        .section { padding: 60px 20px; max-width: 1200px; margin: 0 auto; }
+        .section-title { font-size: 2rem; color: #ffd700; margin-bottom: 30px; text-align: center; }
+        
+        .course-card {
+            background: #16213e;
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        
+        .course-header {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .course-image {
+            width: 300px;
+            height: 200px;
+            background: linear-gradient(45deg, #0f3460, #533483);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+        
+        .course-info { flex: 1; min-width: 300px; }
+        .course-info h3 { font-size: 1.5rem; color: #ffd700; margin-bottom: 10px; }
+        .course-info .region { color: #e94560; font-size: 0.9rem; margin-bottom: 10px; }
+        .course-info .rating { color: #ffd700; margin-bottom: 10px; }
+        .course-info .description { font-size: 0.95rem; line-height: 1.6; opacity: 0.9; }
+        
+        .course-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 20px;
+            background: rgba(0,0,0,0.2);
+        }
+        
+        .detail-item { text-align: center; }
+        .detail-item .label { font-size: 0.8rem; color: #888; text-transform: uppercase; }
+        .detail-item .value { font-size: 1.1rem; color: #ffd700; font-weight: bold; }
+        
+        .itinerary-day {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 30px;
+            margin-bottom: 20px;
+            border-left: 4px solid #ffd700;
+        }
+        
+        .day-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 10px; }
+        .day-header h3 { color: #ffd700; font-size: 1.3rem; }
+        .day-header .date { background: #e94560; padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; }
+        
+        .timeline { display: grid; gap: 15px; }
+        .timeline-item { display: flex; gap: 15px; align-items: flex-start; }
+        .time { background: #0f3460; padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; min-width: 80px; text-align: center; }
+        .activity { flex: 1; }
+        .activity h4 { margin-bottom: 5px; color: #fff; }
+        .activity p { font-size: 0.9rem; opacity: 0.8; }
+        
+        .cost-breakdown {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 30px;
+        }
+        
+        .cost-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        .cost-row:last-child { border-bottom: none; }
+        .cost-row .item { font-weight: 500; }
+        .cost-row .price { color: #ffd700; font-weight: bold; }
+        .cost-row .per-person { font-size: 0.85rem; opacity: 0.7; }
+        
+        .map-container {
+            background: #16213e;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .map-placeholder {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #0f3460, #16213e);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+        
+        .map-markers { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; margin-top: 20px; }
+        .marker { background: #e94560; padding: 8px 15px; border-radius: 20px; font-size: 0.85rem; }
+        
+        .tips-section {
+            background: linear-gradient(135deg, #533483, #e94560);
+            border-radius: 16px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .tips-section h3 { margin-bottom: 15px; }
+        .tips-section ul { list-style: none; display: grid; gap: 10px; }
+        .tips-section li { padding-left: 25px; position: relative; }
+        .tips-section li::before { content: "✓"; position: absolute; left: 0; color: #ffd700; }
+        
+        .share-btn {
+            background: #ffd700;
+            color: #1a1a2e;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            margin-top: 30px;
+            transition: transform 0.2s;
+        }
+        .share-btn:hover { transform: scale(1.05); }
+        
+        footer { text-align: center; padding: 40px; opacity: 0.6; font-size: 0.9rem; }
+        
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .course-header { flex-direction: column; }
+            .course-image { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero">
+        <h1>🇵🇹 Portugal Golf Trip</h1>
+        <div class="dates">May 13-17, 2026</div>
+        <div class="crew">6 Golfers • 5 Days • 3 Regions</div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">🎯 The Courses</h2>
+        
+        <!-- SILVER COAST -->
+        <h3 style="color: #e94560; margin: 30px 0 20px;">☀️ Silver Coast (North of Lisbon)</h3>
+        
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-image">⛳</div>
+                <div class="course-info">
+                    <h3>Royal Óbidos</h3>
+                    <div class="region">Silver Coast • 50km from Lisbon</div>
+                    <div class="rating">⭐ 4.6/5 • Championship Course</div>
+                    <p class="description">Bernard Langer signature design. Stunning ocean views with challenging water features. One of Portugal's premier courses with impeccable conditions.</p>
+                </div>
+            </div>
+            <div class="course-details">
+                <div class="detail-item">
+                    <div class="label">Full Green Fee</div>
+                    <div class="value">€95-120</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Twilight</div>
+                    <div class="value">€65-80</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Buggy</div>
+                    <div class="value">€25-35</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Par</div>
+                    <div class="value">72</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-image">🏖️</div>
+                <div class="course-info">
+                    <h3>Praia d'El Rey</h3>
+                    <div class="region">Silver Coast • 55km from Lisbon</div>
+                    <div class="rating">⭐ 4.5/5 • Links Style</div>
+                    <p class="description">Cabell Robinson masterpiece. Dramatic dunes, ocean breezes, and stunning views of the Atlantic. A true links experience in Portugal.</p>
+                </div>
+            </div>
+            <div class="course-details">
+                <div class="detail-item">
+                    <div class="label">Full Green Fee</div>
+                    <div class="value">€95-130</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Twilight</div>
+                    <div class="value">€65-85</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Buggy</div>
+                    <div class="value">€25-35</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Par</div>
+                    <div class="value">72</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPORTA -->
+        <h3 style="color: #e94560; margin: 30px 0 20px;">🏖️ Comporta Region</h3>
+        
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-image">🌅</div>
+                <div class="course-info">
+                    <h3>Troia Golf Championship Course</h3>
+                    <div class="region">Comporta • 60km from Lisbon</div>
+                    <div class="rating">⭐ 4.4/5 • Robert Trent Jones Sr</div>
+                    <p class="description">Iconic Robert Trent Jones Sr design with breathtaking ocean views. Plays along the peninsula with the Atlantic on one side and Sado River on the other.</p>
+                </div>
+            </div>
+            <div class="course-details">
+                <div class="detail-item">
+                    <div class="label">Full Green Fee</div>
+                    <div class="value">€85-110</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Twilight</div>
+                    <div class="value">€55-70</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Buggy</div>
+                    <div class="value">€25-30</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Par</div>
+                    <div class="value">71</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CASCAIS -->
+        <h3 style="color: #e94560; margin: 30px 0 20px;">🌴 Cascais Area</h3>
+        
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-image">🏰</div>
+                <div class="course-info">
+                    <h3>Estoril Golf Club</h3>
+                    <div class="region">Cascais • 25km from Lisbon</div>
+                    <div class="rating">⭐ 4.2/5 • Historic Course</div>
+                    <p class="description">Portugal's oldest golf course (1922). Tree-lined fairways with views of the Estoril Coast. Classic parkland layout with Mediterranean atmosphere.</p>
+                </div>
+            </div>
+            <div class="course-details">
+                <div class="detail-item">
+                    <div class="label">Full Green Fee</div>
+                    <div class="value">€70-95</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Twilight</div>
+                    <div class="value">€45-60</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Buggy</div>
+                    <div class="value">€20-25</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Par</div>
+                    <div class="value">69</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-image">🌊</div>
+                <div class="course-info">
+                    <h3>Quinta da Marina</h3>
+                    <div class="region">Cascais • 30km from Lisbon</div>
+                    <div class="rating">⭐ 4.3/5 • Coastal Views</div>
+                    <p class="description">Modern course with stunning marina and ocean views. Challenging yet playable with excellent facilities. Part of the Onyria group.</p>
+                </div>
+            </div>
+            <div class="course-details">
+                <div class="detail-item">
+                    <div class="label">Full Green Fee</div>
+                    <div class="value">€75-100</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Twilight</div>
+                    <div class="value">€50-65</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Buggy</div>
+                    <div class="value">€20-25</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Par</div>
+                    <div class="value">71</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="course-card">
+            <div class="course-header">
+                <div class="course-image">🏔️</div>
+                <div class="course-info">
+                    <h3>West Cliff (Bom Sucesso)</h3>
+                    <div class="region">Silver Coast • 45km from Lisbon</div>
+                    <div class="rating">⭐ 4.4/5 • Modern Design</div>
+                    <p class="description">Contemporary layout by Donald Steel. Undulating terrain with Atlantic views. More forgiving than the classics but still challenging.</p>
+                </div>
+            </div>
+            <div class="course-details">
+                <div class="detail-item">
+                    <div class="label">Full Green Fee</div>
+                    <div class="value">€80-105</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Twilight</div>
+                    <div class="value">€55-70</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Buggy</div>
+                    <div class="value">€25-30</div>
+                </div>
+                <div class="detail-item">
+                    <div class="label">Par</div>
+                    <div class="value">71</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">📅 Itinerary</h2>
+        
+        <div class="itinerary-day">
+            <div class="day-header">
+                <h3>Wednesday</h3>
+                <span class="date">May 13</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">Evening</span>
+                    <div class="activity">
+                        <h4>✈️ Arrive Lisbon Airport</h4>
+                        <p>Late evening arrival. Collect 2 rental cars (compact SUV/estate)</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Night</span>
+                    <div class="activity">
+                        <h4>🏨 Check-in: Lisbon Old Town</h4>
+                        <p>Flat in Alfama/Baixa (6 people, 3 twin rooms). Night out in Bairro Alto!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="itinerary-day">
+            <div class="day-header">
+                <h3>Thursday</h3>
+                <span class="date">May 14</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">Morning</span>
+                    <div class="activity">
+                        <h4>🚗 Drive to Silver Coast (~1hr)</h4>
+                        <p>Head north to Óbidos region</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Afternoon</span>
+                    <div class="activity">
+                        <h4>⛳ Golf: Royal Óbidos</h4>
+                        <p>Twilight tee time (~14:00-15:00). €65-80pp + buggy</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Evening</span>
+                    <div class="activity">
+                        <h4>🏨 Check-in: Silver Coast Villa</h4>
+                        <p>Villa near Óbidos/Caldas da Rainha. Dinner in town.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="itinerary-day">
+            <div class="day-header">
+                <h3>Friday</h3>
+                <span class="date">May 15</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">Morning</span>
+                    <div class="activity">
+                        <h4>🌅 Option: Beach/Exploration</h4>
+                        <p>Nazaré beach (famous viewpoint), or late start</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Afternoon</span>
+                    <div class="activity">
+                        <h4>⛳ Golf: Praia d'El Rey OR West Cliff</h4>
+                        <p>Twilight time (~14:00-15:00). €65-85pp + buggy</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Evening</span>
+                    <div class="activity">
+                        <h4>🍷 Dinner & Drinks</h4>
+                        <p>Local cuisine in Óbidos or Caldas da Rainha</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="itinerary-day">
+            <div class="day-header">
+                <h3>Saturday</h3>
+                <span class="date">May 16</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">Morning</span>
+                    <div class="activity">
+                        <h4>🚗 Drive South to Comporta (~1.5hr)</h4>
+                        <p>Scenic drive through the peninsula</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Afternoon</span>
+                    <div class="activity">
+                        <h4>⛳ Golf: Troia Golf</h4>
+                        <p>Twilight time (~14:00-15:00). €55-70pp + buggy</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Evening</span>
+                    <div class="activity">
+                        <h4>🏖️ Beach Dinner</h4>
+                        <p>Comporta beach restaurants. Sunset vibes!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="itinerary-day">
+            <div class="day-header">
+                <h3>Sunday</h3>
+                <span class="date">May 17</span>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <span class="time">Morning</span>
+                    <div class="activity">
+                        <h4>🚗 Drive to Cascais (~45min)</h4>
+                        <p>Check out, head to Cascais area</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Mid-Day</span>
+                    <div class="activity">
+                        <h4>⛳ Golf: Estoril OR Quinta da Marina</h4>
+                        <p>Morning/early afternoon tee time. €45-65pp + buggy</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <span class="time">Evening</span>
+                    <div class="activity">
+                        <h4>🍽️ Farewell Dinner</h4>
+                        <p>Cascais waterfront. Drive to airport evening.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">🗺️ Course Locations Map</h2>
+        <div class="map-container">
+            <div class="map-placeholder">
+                <div style="font-size: 4rem; margin-bottom: 20px;">🗺️</div>
+                <p>Interactive Map View</p>
+                <small style="opacity: 0.7;">All courses within 60km of Lisbon</small>
+            </div>
+            <div class="map-markers">
+                <span class="marker">📍 Estoril (25km)</span>
+                <span class="marker">📍 Quinta da Marina (30km)</span>
+                <span class="marker">📍 West Cliff (45km)</span>
+                <span class="marker">📍 Royal Óbidos (50km)</span>
+                <span class="marker">📍 Praia d'El Rey (55km)</span>
+                <span class="marker">📍 Troia (60km)</span>
+                <span class="marker">✈️ Lisbon Airport</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <h2 class="section-title">💰 Cost Breakdown</h2>
+        <div class="cost-breakdown">
+            <div class="cost-row">
+                <span class="item">Golf (4 rounds, twilight + buggy)</span>
+                <span class="price">€1,200-1,600</span>
+            </div>
+            <div class="cost-row">
+                <span class="item">🏨 Accommodation (4 nights, €450/night avg)</span>
+                <span class="price">€1,800</span>
+            </div>
+            <div class="cost-row">
+                <span class="item">🚗 Car Rental (5 days, 2 cars)</span>
+                <span class="price">€400-600</span>
+            </div>
+            <div class="cost-row">
+                <span class="item">⛽ Fuel</span>
+                <span class="price">€150-200</span>
+            </div>
+            <div class="cost-row">
+                <span class="item">🍽️ Food & Drinks (estimated)</span>
+                <span class="price">€800-1,200</span>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1); margin: 15px 0;">
+            <div class="cost-row" style="font-size: 1.2rem;">
+                <span class="item">💵 Total (6 guys)</span>
+                <span class="price">€4,350-5,360</span>
+            </div>
+            <div class="cost-row" style="color: #888;">
+                <span class="item">Per Person Estimate</span>
+                <span class="price">€725-895</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="section">
+        <div class="tips-section">
+            <h3>💡 Pro Tips</h3>
+            <ul>
+                <li>Book tee times 4-6 weeks in advance for May (peak season)</li>
+                <li>Request twilight times (usually from 2pm) for best value</li>
+                <li>Portugal's "Golden Visa" golf courses often have member discounts</li>
+                <li>May weather: 18-24°C, low rain chance, perfect golf weather</li>
+                <li>Reserve dinner spots in Comporta and Óbidos early</li>
+                <li>Download golf apps (18Birdies, GolfNow) for deals</li>
+                <li>Bring golf insurance or check credit card coverage</li>
+            </ul>
+        </div>
+    </div>
+
+    <footer>
+        <p>🇵🇹 Portugal Golf Trip 2026 • Created for the Boys</p>
+        <p style="margin-top: 10px;">📧 Share via WhatsApp/Telegram</p>
+    </footer>
+</body>
+</html>
